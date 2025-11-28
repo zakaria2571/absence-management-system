@@ -1,0 +1,169 @@
+/* Clean white design with green accents */
+
+:root{
+  --green: #2e7d32;
+  --green-600: #2e7d32;
+  --muted: #6b7280;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --radius: 10px;
+  --max-width: 1000px;
+  --shadow: 0 6px 18px rgba(18,38,63,0.08);
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: var(--sans);
+  background: var(--bg);
+  color: #0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  padding-top:72px; /* space for fixed header */
+}
+
+/* Header / Navbar */
+.header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:72px;
+  background:linear-gradient(90deg,var(--green) 0%, #1b5e20 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 4px 12px rgba(16,24,40,0.06);
+  z-index:1000;
+}
+.header .container{
+  width:100%;
+  max-width:var(--max-width);
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#fff;
+  text-decoration:none;
+}
+.brand .logo{
+  width:44px;height:44px;border-radius:8px;
+  background:rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;
+  box-shadow: inset 0 -6px 12px rgba(255,255,255,0.03);
+}
+.brand h1{font-size:18px;color:#fff;letter-spacing:0.2px}
+
+/* Nav links */
+.nav{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.nav a{
+  color:rgba(255,255,255,0.95);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:14px;
+}
+.nav a.active, .nav a:hover{
+  background:rgba(255,255,255,0.12);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* Page container */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:28px 20px;
+}
+
+/* Card */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px;
+}
+
+/* Hero */
+.hero{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.hero .welcome{flex:1}
+.hero h2{font-size:20px;margin-bottom:6px}
+.hero p{color:var(--muted)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--green);
+  color:white;
+  border:none;
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow: 0 8px 20px rgba(46,125,50,0.12)}
+
+/* Secondary / cancel button */
+.btn-cancel{
+  background:var(--muted);
+}
+
+/* Inline message styles */
+.msg-success{color:#0f5132;font-weight:700;margin-bottom:12px}
+.msg-error{color:#b91c1c;font-weight:700;margin-bottom:12px}
+
+/* Table styles */
+.table-wrap{overflow-x:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:640px;
+}
+th,td{
+  padding:12px 14px;
+  text-align:left;
+  border-bottom:1px solid #eef2f6;
+  font-size:14px;
+}
+th{color:var(--muted);font-weight:700;background:transparent}
+tbody tr:hover{}
+.status-pill{
+  display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;background:var(--green-600)
+}
+
+/* Form styles */
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-row{display:flex;flex-direction:column;gap:6px}
+label{font-weight:600;color:#0f172a;font-size:14px}
+input[type="text"], input[type="email"]{
+  padding:10px;border-radius:8px;border:1px solid #e6eef7;background:#fff;
+  outline:none;font-size:14px;
+}
+input:focus{box-shadow:0 6px 18px rgba(46,125,50,0.08);border-color:var(--green)}
+
+/* Responsive */
+@media (max-width:720px){
+  .form-grid{grid-template-columns:1fr}
+  .nav{display:none} /* simple - hide nav on small screens */
+  body{padding-top:88px}
+  .header .container{padding:12px}
+  .hero{flex-direction:column;align-items:flex-start;gap:12px}
+}
